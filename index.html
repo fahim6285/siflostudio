@@ -3480,7 +3480,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.
 /* ---------- drawing ---------- */
 const painters=new Map();
 function paint(id,fn){painters.set(id,fn);draw(id)}
-function draw(id){const c=$(id),fn=painters.get(id);if(!fn||!c.offsetParent)return;const w=c.clientWidth,h=+(c.dataset.h||(c.dataset.h=c.getAttribute('height'))),r=window.devicePixelRatio||1;c.width=w*r;c.height=h*r;c.style.height=h+'px';const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.font='11px Segoe UI,system-ui,sans-serif';fn(g,w,h,c)}
+function draw(id){const c=$(id),fn=painters.get(id);if(!fn||!c.offsetParent)return;const w=c.clientWidth,h=+(c.dataset.h||(c.dataset.h=c.getAttribute('height'))),r=window.devicePixelRatio||1;c.width=w*r;c.height=h*r;c.style.height=h+'px';const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.font='11px "Titillium Web",sans-serif';fn(g,w,h,c)}
 function redraw(){for(const id of painters.keys())draw(id)}
 addEventListener('resize',redraw);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
 new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
